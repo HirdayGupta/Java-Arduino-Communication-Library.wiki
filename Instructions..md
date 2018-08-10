@@ -1,5 +1,5 @@
 1. Import the 'arduino.jar' and the 'jSerialComm-1.3.11.jar' file into your buildpath as an external jar. (instructions here: https://www.youtube.com/watch?v=UtzAf8tyuAM) (side note: the video does not belong to me).
-2. In your class, insert the statement import *arduino.*;* before your class definition.
+2. In your class, insert the statement `import arduino.*;` before your class definition.
 3. Now, you can create an object of Arduino class which will allow you to call serialWrite() and serialRead().
 4. Constructors of Arduino class:
 	1. `public Arduino()` - empty constructor to be used only if port is unknown and it is imperative to initialise object. If this constructor is called, then calling setPortDescription(String portDescription) is essential to set the serial port.
@@ -13,7 +13,7 @@
 	5. `SerialPort getSerialPort()` - returns an object of type SerialPort with the current SerialPort
 	6. `String getPortDescription()` - getter method returning the String containng the port description.
 	7. `String serialRead()` - runs until there is no more data available in the serial to be read. then returns all of the data as a string. this may be an infinite loop depending on availability of data
-	8. `String serialRead(int limit)` - returns a string containing as many readings as the value of limit. recommended for reading
+	8. `String serialRead(int limit)` - returns a string containing as many readings as the value of limit. recommended for reading. Please note that this function is implemented in a *SEMI_BLOCKING* manner. This means that this function will NOT wait for as many characters as specified in the limit. Instead, think of this function as one that reads AT LEAST one and AT MOST `limit` number of characters from the serial buffer. The *SEMI_BLOCKING* behaviour ensures that the thread waits for at least one character, but not for all of them. If you do wish to implement a "blocking" type behavior, consider making your serial communication in the form of "packets."
 	9. `void serialWrite(String s)` - writes the contents of the entire string to the serial at once. written as string to serial.
 	10. `void serialWrite(String s, int noOfChars, int delay)` - writes the contents of the strings to the serial gradually. It writes the string in incremental steps with 'noOfChars' charaacters each time, with a pause of 'delay' milliseconds between each write. written as string to serial. recommended to write String
 	11. `void serialWrite(char c)` - writes the individual char to the serial in datatype char.
